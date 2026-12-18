@@ -219,8 +219,7 @@ const AdminSignup = () => {
               </button>
             </div>
             <p className="auth-help-text left">
-              Backend default key: {defaultKey}. Change it with
-              ADMIN_SIGNUP_KEY in your backend environment.
+              Ask the project owner for the invite key.
             </p>
           </div>
 
