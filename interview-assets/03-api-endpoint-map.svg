@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#04100a"/><stop offset="1" stop-color="#0a1b13"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="820" fill="url(#bg)"/>
+  <text x="42" y="58" fill="#ffffff" font-family="Arial, sans-serif" font-size="32" font-weight="700">Backend REST Endpoint Map</text>
+  <text x="42" y="88" fill="#7ee2a8" font-family="Arial, sans-serif" font-size="16">Base URL: http://localhost:8080 · JSON for auth · multipart/form-data for uploads</text>
+
+  <!-- legend -->
+  <rect x="820" y="42" width="70" height="28" rx="7" fill="#0e7490"/><text x="855" y="61" fill="#fff" font-family="Arial" font-size="13" font-weight="700" text-anchor="middle">GET</text>
+  <rect x="900" y="42" width="70" height="28" rx="7" fill="#1d4ed8"/><text x="935" y="61" fill="#fff" font-family="Arial" font-size="13" font-weight="700" text-anchor="middle">POST</text>
+  <rect x="980" y="42" width="70" height="28" rx="7" fill="#b45309"/><text x="1015" y="61" fill="#fff" font-family="Arial" font-size="13" font-weight="700" text-anchor="middle">PUT</text>
+  <rect x="1060" y="42" width="80" height="28" rx="7" fill="#b91c1c"/><text x="1100" y="61" fill="#fff" font-family="Arial" font-size="13" font-weight="700" text-anchor="middle">DELETE</text>
+
+  <!-- AUTH -->
+  <rect x="42" y="120" width="350" height="300" rx="16" fill="#101a15" stroke="#1f3a2c"/>
+  <text x="66" y="158" fill="#20e879" font-family="Arial" font-size="20" font-weight="700">AUTH + HEALTH</text>
+  <text x="66" y="205" fill="#93c5fd" font-family="Consolas, monospace" font-size="15">POST /api/auth/login</text>
+  <text x="66" y="234" fill="#a7b3ae" font-family="Arial" font-size="13">Public · returns JWT + role</text>
+  <text x="66" y="272" fill="#93c5fd" font-family="Consolas, monospace" font-size="15">POST /api/auth/register</text>
+  <text x="66" y="301" fill="#a7b3ae" font-family="Arial" font-size="13">Public · creates USER</text>
+  <text x="66" y="339" fill="#93c5fd" font-family="Consolas, monospace" font-size="15">POST /api/auth/register-admin</text>
+  <text x="66" y="368" fill="#a7b3ae" font-family="Arial" font-size="13">Public · needs admin key</text>
+  <text x="66" y="406" fill="#7dd3fc" font-family="Consolas, monospace" font-size="15">GET /api/health/check</text>
+
+  <!-- ALBUMS -->
+  <rect x="425" y="120" width="350" height="300" rx="16" fill="#101a15" stroke="#1f3a2c"/>
+  <text x="449" y="158" fill="#20e879" font-family="Arial" font-size="20" font-weight="700">ALBUMS</text>
+  <text x="449" y="205" fill="#7dd3fc" font-family="Consolas, monospace" font-size="15">GET /api/albums/getAlbums</text>
+  <text x="449" y="234" fill="#a7b3ae" font-family="Arial" font-size="13">USER or ADMIN</text>
+  <text x="449" y="272" fill="#7dd3fc" font-family="Consolas, monospace" font-size="15">GET /api/albums/getAlbum/{id}</text>
+  <text x="449" y="301" fill="#a7b3ae" font-family="Arial" font-size="13">USER or ADMIN</text>
+  <text x="449" y="339" fill="#93c5fd" font-family="Consolas, monospace" font-size="15">POST /api/albums/create</text>
+  <text x="449" y="368" fill="#fcd34d" font-family="Consolas, monospace" font-size="15">PUT /api/albums/update/{id}</text>
+  <text x="449" y="397" fill="#fca5a5" font-family="Consolas, monospace" font-size="15">DELETE /api/albums/removeAlbums/{id}</text>
+
+  <!-- SONGS -->
+  <rect x="808" y="120" width="350" height="300" rx="16" fill="#101a15" stroke="#1f3a2c"/>
+  <text x="832" y="158" fill="#20e879" font-family="Arial" font-size="20" font-weight="700">SONGS</text>
+  <text x="832" y="205" fill="#7dd3fc" font-family="Consolas, monospace" font-size="15">GET /api/song/getAll</text>
+  <text x="832" y="234" fill="#a7b3ae" font-family="Arial" font-size="13">USER or ADMIN</text>
+  <text x="832" y="272" fill="#7dd3fc" font-family="Consolas, monospace" font-size="15">GET /api/song/getSong/{id}</text>
+  <text x="832" y="301" fill="#a7b3ae" font-family="Arial" font-size="13">USER or ADMIN</text>
+  <text x="832" y="339" fill="#93c5fd" font-family="Consolas, monospace" font-size="15">POST /api/song/create</text>
+  <text x="832" y="368" fill="#fcd34d" font-family="Consolas, monospace" font-size="15">PUT /api/song/update/{id}</text>
+  <text x="832" y="397" fill="#fca5a5" font-family="Consolas, monospace" font-size="15">DELETE /api/song/remove/{id}</text>
+
+  <!-- PODCASTS -->
+  <rect x="42" y="460" width="540" height="290" rx="16" fill="#101a15" stroke="#1f3a2c"/>
+  <text x="66" y="498" fill="#20e879" font-family="Arial" font-size="20" font-weight="700">PODCASTS</text>
+  <text x="66" y="540" fill="#7dd3fc" font-family="Consolas, monospace" font-size="15">GET /api/podcasts/getAll</text>
+  <text x="66" y="568" fill="#7dd3fc" font-family="Consolas, monospace" font-size="15">GET /api/podcasts/getPodcast/{id}</text>
+  <text x="66" y="596" fill="#93c5fd" font-family="Consolas, monospace" font-size="15">POST /api/podcasts/create</text>
+  <text x="66" y="624" fill="#fcd34d" font-family="Consolas, monospace" font-size="15">PUT /api/podcasts/update/{id}</text>
+  <text x="66" y="652" fill="#fca5a5" font-family="Consolas, monospace" font-size="15">DELETE /api/podcasts/remove/{id}</text>
+  <text x="66" y="700" fill="#a7b3ae" font-family="Arial" font-size="13">Read: USER or ADMIN · Write: ADMIN only</text>
+
+  <!-- RULES -->
+  <rect x="616" y="460" width="542" height="290" rx="16" fill="#101a15" stroke="#1f3a2c"/>
+  <text x="640" y="498" fill="#20e879" font-family="Arial" font-size="20" font-weight="700">REQUEST CONTRACT</text>
+  <text x="640" y="540" fill="#ffffff" font-family="Arial" font-size="15">Auth headers</text>
+  <text x="640" y="566" fill="#a7b3ae" font-family="Consolas, monospace" font-size="14">Authorization: Bearer &lt;JWT&gt;</text>
+  <text x="640" y="604" fill="#ffffff" font-family="Arial" font-size="15">Upload parts</text>
+  <text x="640" y="630" fill="#a7b3ae" font-family="Consolas, monospace" font-size="14">request = JSON string</text>
+  <text x="640" y="656" fill="#a7b3ae" font-family="Consolas, monospace" font-size="14">imageFile / audioFile = binary</text>
+  <text x="640" y="700" fill="#7ee2a8" font-family="Arial" font-size="13">Max upload size: 50 MB</text>
+
+  <text x="42" y="800" fill="#64756d" font-family="Arial" font-size="13">Musify interview asset · backend API surface</text>
+</svg>

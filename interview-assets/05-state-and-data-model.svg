@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#04100a"/><stop offset="1" stop-color="#0a1b13"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#bg)"/>
+  <text x="42" y="58" fill="#ffffff" font-family="Arial" font-size="32" font-weight="700">Frontend State &amp; Backend Entities</text>
+  <text x="42" y="88" fill="#7ee2a8" font-family="Arial" font-size="16">Context API holds shared client state; localStorage makes it survive refresh</text>
+
+  <!-- contexts -->
+  <rect x="42" y="130" width="540" height="490" rx="18" fill="#101a15" stroke="#1f3a2c"/>
+  <text x="66" y="170" fill="#20e879" font-family="Arial" font-size="20" font-weight="700">REACT CONTEXTS</text>
+
+  <rect x="66" y="195" width="492" height="120" rx="13" fill="#16251d" stroke="#2b4a39"/>
+  <text x="88" y="226" fill="#ffffff" font-family="Arial" font-size="18" font-weight="700">AuthContext</text>
+  <text x="88" y="254" fill="#a7b3ae" font-family="Arial" font-size="14">user, token, login, register, registerAdmin</text>
+  <text x="88" y="280" fill="#a7b3ae" font-family="Arial" font-size="14">isAuthenticated, isAdmin, homePathFor, logout</text>
+  <text x="88" y="304" fill="#7ee2a8" font-family="Consolas" font-size="12">userToken · userData</text>
+
+  <rect x="66" y="335" width="492" height="120" rx="13" fill="#16251d" stroke="#2b4a39"/>
+  <text x="88" y="366" fill="#ffffff" font-family="Arial" font-size="18" font-weight="700">PlayerContext</text>
+  <text x="88" y="394" fill="#a7b3ae" font-family="Arial" font-size="14">queue, currentSong, play/pause, next/prev</text>
+  <text x="88" y="420" fill="#a7b3ae" font-family="Arial" font-size="14">seek, volume, shuffle, repeat, playCounts</text>
+  <text x="88" y="444" fill="#7ee2a8" font-family="Consolas" font-size="12">musify_volume · musify_play_counts</text>
+
+  <rect x="66" y="475" width="492" height="120" rx="13" fill="#16251d" stroke="#2b4a39"/>
+  <text x="88" y="506" fill="#ffffff" font-family="Arial" font-size="18" font-weight="700">FavoritesContext</text>
+  <text x="88" y="534" fill="#a7b3ae" font-family="Arial" font-size="14">liked songs, disliked songs, saved podcasts</text>
+  <text x="88" y="560" fill="#a7b3ae" font-family="Arial" font-size="14">toggleSong, toggleDislikeSong, togglePodcast</text>
+  <text x="88" y="584" fill="#7ee2a8" font-family="Consolas" font-size="12">musify_favorites_&lt;email&gt;</text>
+
+  <!-- entities -->
+  <rect x="618" y="130" width="540" height="490" rx="18" fill="#101a15" stroke="#1f3a2c"/>
+  <text x="642" y="170" fill="#20e879" font-family="Arial" font-size="20" font-weight="700">JPA ENTITIES</text>
+
+  <rect x="642" y="195" width="492" height="105" rx="13" fill="#16251d" stroke="#2b4a39"/>
+  <text x="664" y="226" fill="#ffffff" font-family="Arial" font-size="18" font-weight="700">User</text>
+  <text x="664" y="254" fill="#a7b3ae" font-family="Arial" font-size="13">userId · userName · userEmail · userPassword</text>
+  <text x="664" y="282" fill="#a7b3ae" font-family="Arial" font-size="13">role = USER | ADMIN · BCrypt password</text>
+
+  <rect x="642" y="320" width="492" height="88" rx="13" fill="#16251d" stroke="#2b4a39"/>
+  <text x="664" y="350" fill="#ffffff" font-family="Arial" font-size="18" font-weight="700">Album</text>
+  <text x="664" y="378" fill="#a7b3ae" font-family="Arial" font-size="13">albumId · albumName · albumDescription · bgColour · imageUrl</text>
+
+  <rect x="642" y="428" width="492" height="88" rx="13" fill="#16251d" stroke="#2b4a39"/>
+  <text x="664" y="458" fill="#ffffff" font-family="Arial" font-size="18" font-weight="700">Song</text>
+  <text x="664" y="486" fill="#a7b3ae" font-family="Arial" font-size="13">songId · songName · songAlbum · description · image · audio · duration</text>
+
+  <rect x="642" y="536" width="492" height="62" rx="13" fill="#16251d" stroke="#2b4a39"/>
+  <text x="664" y="564" fill="#ffffff" font-family="Arial" font-size="18" font-weight="700">Podcast</text>
+  <text x="664" y="590" fill="#a7b3ae" font-family="Arial" font-size="13">podcastId · name · description · creator · category · episodes · imageUrl · audioUrl</text>
+
+  <text x="42" y="680" fill="#64756d" font-family="Arial" font-size="13">Musify interview asset · client state and persistence model</text>
+</svg>

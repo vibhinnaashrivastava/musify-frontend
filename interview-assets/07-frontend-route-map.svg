@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#04100a"/><stop offset="1" stop-color="#0a1b13"/>
+    </linearGradient>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#20e879"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="760" fill="url(#bg)"/>
+  <text x="42" y="58" fill="#ffffff" font-family="Arial, sans-serif" font-size="32" font-weight="700">Frontend Route Map</text>
+  <text x="42" y="88" fill="#7ee2a8" font-family="Arial, sans-serif" font-size="16">React Router 7 routes wrapped by role guards in src/App.jsx</text>
+
+  <!-- public -->
+  <rect x="42" y="130" width="330" height="520" rx="18" fill="#101a15" stroke="#1f3a2c"/>
+  <text x="66" y="170" fill="#20e879" font-family="Arial" font-size="20" font-weight="700">PUBLIC</text>
+  <text x="66" y="205" fill="#a7b3ae" font-family="Consolas" font-size="15">/welcome</text>
+  <text x="66" y="234" fill="#d1d5db" font-family="Arial" font-size="13">Landing page</text>
+  <text x="66" y="278" fill="#a7b3ae" font-family="Consolas" font-size="15">/role-select</text>
+  <text x="66" y="307" fill="#d1d5db" font-family="Arial" font-size="13">Listener / Administrator</text>
+  <text x="66" y="351" fill="#a7b3ae" font-family="Consolas" font-size="15">/login · /register</text>
+  <text x="66" y="380" fill="#d1d5db" font-family="Arial" font-size="13">User authentication</text>
+  <text x="66" y="424" fill="#a7b3ae" font-family="Consolas" font-size="15">/admin/login</text>
+  <text x="66" y="453" fill="#d1d5db" font-family="Arial" font-size="13">Admin login</text>
+  <text x="66" y="497" fill="#a7b3ae" font-family="Consolas" font-size="15">/admin/signup</text>
+  <text x="66" y="526" fill="#d1d5db" font-family="Arial" font-size="13">Invite-key signup</text>
+  <rect x="66" y="565" width="282" height="56" rx="10" fill="#16251d" stroke="#2b4a39"/>
+  <text x="82" y="589" fill="#ffffff" font-family="Arial" font-size="14" font-weight="700">PublicOnlyRoute</text>
+  <text x="82" y="609" fill="#a7b3ae" font-family="Arial" font-size="12">Authenticated users are redirected home</text>
+
+  <!-- user -->
+  <rect x="405" y="130" width="350" height="520" rx="18" fill="#101a15" stroke="#1f3a2c"/>
+  <text x="429" y="170" fill="#20e879" font-family="Arial" font-size="20" font-weight="700">USER PORTAL</text>
+  <text x="429" y="205" fill="#8b96a8" font-family="Arial" font-size="13">Wrapped by UserRoute + FavoritesProvider + PlayerProvider</text>
+  <text x="429" y="248" fill="#93c5fd" font-family="Consolas" font-size="15">/</text>
+  <text x="429" y="277" fill="#d1d5db" font-family="Arial" font-size="13">Home</text>
+  <text x="429" y="311" fill="#93c5fd" font-family="Consolas" font-size="15">/songs · /albums</text>
+  <text x="429" y="340" fill="#d1d5db" font-family="Arial" font-size="13">Catalog browsing</text>
+  <text x="429" y="374" fill="#93c5fd" font-family="Consolas" font-size="15">/song/:songId</text>
+  <text x="429" y="403" fill="#d1d5db" font-family="Arial" font-size="13">Song detail and reactions</text>
+  <text x="429" y="437" fill="#93c5fd" font-family="Consolas" font-size="15">/album/:albumId</text>
+  <text x="429" y="466" fill="#d1d5db" font-family="Arial" font-size="13">Album detail</text>
+  <text x="429" y="500" fill="#93c5fd" font-family="Consolas" font-size="15">/search</text>
+  <text x="429" y="529" fill="#d1d5db" font-family="Arial" font-size="13">Search songs and albums</text>
+  <text x="429" y="563" fill="#93c5fd" font-family="Consolas" font-size="15">/profile</text>
+  <text x="429" y="592" fill="#d1d5db" font-family="Arial" font-size="13">Listening stats + favourites</text>
+  <text x="429" y="628" fill="#7ee2a8" font-family="Arial" font-size="12">Admins are redirected to /admin</text>
+
+  <!-- admin -->
+  <rect x="788" y="130" width="370" height="520" rx="18" fill="#101a15" stroke="#1f3a2c"/>
+  <text x="812" y="170" fill="#a5b4fc" font-family="Arial" font-size="20" font-weight="700">ADMIN STUDIO</text>
+  <text x="812" y="205" fill="#8b96a8" font-family="Arial" font-size="13">Wrapped by AdminRoute + AdminLayout</text>
+  <text x="812" y="248" fill="#a5b4fc" font-family="Consolas" font-size="15">/admin</text>
+  <text x="812" y="277" fill="#d1d5db" font-family="Arial" font-size="13">Dashboard</text>
+  <text x="812" y="311" fill="#a5b4fc" font-family="Consolas" font-size="15">/admin/songs</text>
+  <text x="812" y="340" fill="#d1d5db" font-family="Arial" font-size="13">Create · update · delete songs</text>
+  <text x="812" y="374" fill="#a5b4fc" font-family="Consolas" font-size="15">/admin/albums</text>
+  <text x="812" y="403" fill="#d1d5db" font-family="Arial" font-size="13">Create · update · delete albums</text>
+  <text x="812" y="437" fill="#a5b4fc" font-family="Consolas" font-size="15">/admin/podcasts</text>
+  <text x="812" y="466" fill="#d1d5db" font-family="Arial" font-size="13">Create · update · delete podcasts</text>
+  <text x="812" y="500" fill="#a5b4fc" font-family="Consolas" font-size="15">/admin/profile</text>
+  <text x="812" y="529" fill="#d1d5db" font-family="Arial" font-size="13">Admin profile and permissions</text>
+  <rect x="812" y="565" width="322" height="56" rx="10" fill="#1b1830" stroke="#3b3a6b"/>
+  <text x="828" y="589" fill="#ffffff" font-family="Arial" font-size="14" font-weight="700">AdminRoute</text>
+  <text x="828" y="609" fill="#a7b3ae" font-family="Arial" font-size="12">Non-admins are redirected to /</text>
+
+  <!-- redirect -->
+  <rect x="430" y="680" width="340" height="48" rx="12" fill="#16251d" stroke="#2b4a39"/>
+  <text x="600" y="711" fill="#7ee2a8" font-family="Arial" font-size="14" font-weight="700" text-anchor="middle">/dashboard → role-based home</text>
+  <line x1="600" y1="650" x2="600" y2="676" stroke="#20e879" stroke-width="3" marker-end="url(#a)"/>
+
+  <text x="42" y="748" fill="#64756d" font-family="Arial" font-size="13">Musify interview asset · frontend routing and access control</text>
+</svg>

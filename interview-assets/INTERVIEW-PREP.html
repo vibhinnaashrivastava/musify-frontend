@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Musify Interview Preparation Guide</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+  :root { --ink:#1a1f1c; --muted:#55615b; --green:#15803d; --bg:#f7faf8; --line:#d7e2db; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color:var(--ink); line-height:1.55; font-size: 10.8pt; margin:0; }
+  h1 { font-size: 24pt; color:#0f3d24; margin: 0 0 8px; border-bottom: 3px solid #20a85a; padding-bottom: 10px; }
+  h2 { font-size: 15pt; color:#14532d; margin: 22px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 4px; page-break-after: avoid; }
+  h3 { font-size: 12pt; color:#166534; margin: 14px 0 6px; page-break-after: avoid; }
+  p { margin: 6px 0 10px; }
+  ul, ol { margin: 6px 0 10px 20px; padding:0; }
+  li { margin: 3px 0; }
+  code { font-family: Consolas, "Courier New", monospace; background:#eef5f0; padding:1px 4px; border-radius:4px; font-size: 9.5pt; }
+  pre { background:#0f1a15; color:#e7f3ec; padding:12px 14px; border-radius:8px; overflow-x:auto; font-size:9pt; line-height:1.45; page-break-inside: avoid; }
+  pre code { background:transparent; color:inherit; padding:0; }
+  table { width:100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 9.8pt; page-break-inside: auto; }
+  th, td { border:1px solid #cfdad4; padding:7px 8px; vertical-align: top; text-align:left; }
+  th { background:#e8f5ec; color:#14532d; font-weight:700; }
+  tr:nth-child(even) td { background:#fbfdfc; }
+  blockquote { margin:10px 0; padding:10px 14px; background:#effaf3; border-left:4px solid #22a85a; color:#1f3a2c; border-radius:0 6px 6px 0; page-break-inside: avoid; }
+  blockquote p { margin:0; }
+  hr { border:none; border-top:1px solid var(--line); margin: 18px 0; }
+  figure { margin: 14px 0 18px; page-break-inside: avoid; }
+  figure img { width:100%; height:auto; border:1px solid #dbe7e0; border-radius:8px; background:#fff; display:block; }
+  figcaption { font-size:9pt; color:var(--muted); margin-top:6px; text-align:center; }
+  a { color:#166534; }
+  .cover-note { color:var(--muted); font-size:10pt; margin-bottom: 18px; }
+  @media print {
+    h2 { page-break-after: avoid; }
+    tr, figure, pre, blockquote { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<h1>Musify — Interview Preparation Guide</h1>
+<p>This guide contains the project explanation, frontend routes, backend endpoints, technologies, concepts, demo flow, and likely interviewer questions with model answers.</p>
+<blockquote><p>All images in this folder are SVG files. Open them in a browser, insert them into a PowerPoint/Google Slides deck, or convert them to PNG if needed.</p></blockquote>
+<hr/>
+<h2>1. One-minute project introduction</h2>
+<blockquote><p>“Musify is a full-stack music streaming application. The frontend is a React single-page application with role-based pages for listeners and administrators. A listener can register, log in, browse songs and albums, play audio, search, like/dislike songs, save podcasts, and view listening activity in a profile page. An administrator has a separate login and signup flow and gets a dashboard where songs, albums, and podcasts can be created, updated, and deleted. The backend is a Spring Boot REST API secured with JWT and Spring Security. User data and media metadata are stored in MySQL, while images and audio files are uploaded to Cloudinary through multipart requests.”</p></blockquote>
+<h3>Short version</h3>
+<blockquote><p>“It is a React + Spring Boot music streaming app with separate listener and admin portals, JWT role-based access, full admin CRUD for songs/albums/podcasts, an HTML5 audio player, and Cloudinary media uploads.”</p></blockquote>
+<hr/>
+<h2>2. Interview presentation images</h2>
+<figure><img src="00-project-cover.svg" alt="Project cover"><figcaption>Project cover</figcaption></figure>
+<figure><img src="01-system-architecture.svg" alt="System architecture"><figcaption>System architecture</figcaption></figure>
+<figure><img src="02-auth-role-flow.svg" alt="Authentication and role flow"><figcaption>Authentication and role flow</figcaption></figure>
+<figure><img src="03-api-endpoint-map.svg" alt="Backend endpoint map"><figcaption>Backend endpoint map</figcaption></figure>
+<figure><img src="04-admin-crud-flow.svg" alt="Admin CRUD workflow"><figcaption>Admin CRUD workflow</figcaption></figure>
+<figure><img src="05-state-and-data-model.svg" alt="State and data model"><figcaption>State and data model</figcaption></figure>
+<figure><img src="06-tech-and-concepts.svg" alt="Technology and concepts"><figcaption>Technology and concepts</figcaption></figure>
+<figure><img src="07-frontend-route-map.svg" alt="Frontend route map"><figcaption>Frontend route map</figcaption></figure>
+<figure><img src="08-user-listening-flow.svg" alt="Listener experience flow"><figcaption>Listener experience flow</figcaption></figure>
+<hr/>
+<h2>3. Technology stack</h2>
+<h3>Frontend</h3>
+<table>
+<thead><tr><th>Technology</th><th>Version in project</th><th>Why it is used</th></tr></thead>
+<tbody>
+<tr><td>React</td><td>19.3.1</td><td>Component-based UI and reusable stateful components</td></tr>
+<tr><td>Vite</td><td>8.3.5</td><td>Fast dev server and production bundler</td></tr>
+<tr><td>Tailwind CSS</td><td>4.3.5</td><td>Utility-first styling; project also uses custom CSS</td></tr>
+<tr><td>React Router</td><td>7.18.5</td><td>Client-side routing, nested layouts, protected routes</td></tr>
+<tr><td>Axios</td><td>1.21.0</td><td>HTTP client with request/response interceptors</td></tr>
+<tr><td>Lucide React</td><td>1.70.0</td><td>Icon library</td></tr>
+<tr><td>react-hot-toast</td><td>2.6.1</td><td>Success/error notifications</td></tr>
+<tr><td>HTML5 Audio API</td><td>Browser API</td><td>Actual audio playback, seek, volume, duration</td></tr>
+<tr><td>oxlint</td><td>1.89.0</td><td>Static lint checks</td></tr>
+</tbody></table>
+<p>Frontend scripts:</p>
+<pre><code>npm run dev     # start Vite dev server
+npm run build   # production build
+npm run lint    # oxlint checks
+npm run preview # preview production build</code></pre>
+<h3>Backend</h3>
+<table>
+<thead><tr><th>Technology</th><th>Version in project</th><th>Why it is used</th></tr></thead>
+<tbody>
+<tr><td>Spring Boot</td><td>4.1.2</td><td>REST API application framework</td></tr>
+<tr><td>Java</td><td>25</td><td>Backend language</td></tr>
+<tr><td>Maven</td><td>Wrapper included</td><td>Build and dependency management</td></tr>
+<tr><td>Spring WebMVC</td><td>Boot starter</td><td>REST controllers and request handling</td></tr>
+<tr><td>Spring Security</td><td>Boot starter</td><td>Authentication/authorization filter chain</td></tr>
+<tr><td>Spring Data JPA</td><td>Boot starter</td><td>Repository/ORM layer for MySQL</td></tr>
+<tr><td>Hibernate</td><td>via JPA</td><td>Object-relational mapping</td></tr>
+<tr><td>JJWT</td><td>0.13.0</td><td>JWT creation and validation</td></tr>
+<tr><td>BCrypt</td><td>Spring Security</td><td>Password hashing</td></tr>
+<tr><td>Lombok</td><td>Boot managed</td><td>Reduces boilerplate with DTO/entity annotations</td></tr>
+<tr><td>MySQL 8</td><td>JDBC driver</td><td>Relational database</td></tr>
+<tr><td>Cloudinary HTTP SDK</td><td>1.39.0</td><td>Image and audio hosting</td></tr>
+</tbody></table>
+<p>Backend command:</p>
+<pre><code>./mvnw -q -DskipTests compile</code></pre>
+<h3>Configuration</h3>
+<p>Frontend <code>.env</code>:</p>
+<pre><code>VITE_API_BASE_URL=http://localhost:8080
+VITE_ADMIN_SIGNUP_KEY=musify-admin-2026</code></pre>
+<p>Backend <code>application.yaml</code>:</p>
+<pre><code>spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/musify
+    username: root
+    password: ${SQL_PASSWORD}
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+cloudinary:
+  cloud-name: ${CLOUDINARY_CLOUD_NAME}
+  api-key: ${CLOUDINARY_API_KEY}
+  api-secret: ${CLOUDINARY_API_SECRET}
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 86400000
+
+admin:
+  signup:
+    key: ${ADMIN_SIGNUP_KEY:musify-admin-2026}</code></pre>
+<p><code>86400000</code> ms = 24 hours.</p>
+<hr/>
+<h2>4. Architecture at a glance</h2>
+<pre><code>Browser (React SPA)
+   ↓ Axios + Bearer JWT
+Spring Security filter chain
+   ↓
+Controller (Auth / Album / Song / Podcast / Health)
+   ↓
+DTO + Service layer
+   ↓
+Repository (Spring Data JPA)
+   ↓
+MySQL database
+
+Multipart image/audio files
+   ↓
+Cloudinary
+   ↓
+URLs stored in MySQL entities</code></pre>
+<h3>Important design points</h3>
+<ul>
+<li>Frontend and backend are decoupled; they communicate through REST APIs.</li>
+<li>Backend is <strong>stateless</strong>: no HTTP session is stored on the server.</li>
+<li>Login returns <code>verificationToken</code>; frontend stores it as <code>userToken</code>.</li>
+<li>Every protected request sends <code>Authorization: Bearer &lt;token&gt;</code>.</li>
+<li>Backend checks roles with <code>hasRole("USER")</code> / <code>hasRole("ADMIN")</code>.</li>
+<li>Frontend has matching route guards so users see the correct portal.</li>
+</ul>
+<hr/>
+<h2>5. Frontend routes</h2>
+<p>Base frontend URL: <code>http://localhost:5173</code> during development.</p>
+<table>
+<thead><tr><th>Route</th><th>Page</th><th>Access</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>/welcome</code></td><td><code>Welcome</code></td><td>Public</td><td>First landing page</td></tr>
+<tr><td><code>/role-select</code></td><td><code>RoleSelect</code></td><td>Public</td><td>Choose Listener or Administrator</td></tr>
+<tr><td><code>/login</code></td><td><code>Login</code></td><td>Public only</td><td>Listener login</td></tr>
+<tr><td><code>/register</code></td><td><code>Register</code></td><td>Public only</td><td>Listener signup</td></tr>
+<tr><td><code>/admin/login</code></td><td><code>AdminLogin</code></td><td>Public only</td><td>Admin login</td></tr>
+<tr><td><code>/admin/signup</code></td><td><code>AdminSignup</code></td><td>Public only</td><td>Invite-key admin signup</td></tr>
+<tr><td><code>/</code></td><td><code>DisplayHome</code></td><td>User</td><td>Listener home</td></tr>
+<tr><td><code>/song/:songId</code></td><td><code>DisplaySong</code></td><td>User</td><td>Song detail</td></tr>
+<tr><td><code>/album/:albumId</code></td><td><code>DisplayAlbum</code></td><td>User</td><td>Album detail</td></tr>
+<tr><td><code>/search</code></td><td><code>DisplaySearch</code></td><td>User</td><td>Search catalog</td></tr>
+<tr><td><code>/songs</code></td><td><code>DisplaySongs</code></td><td>User</td><td>All songs</td></tr>
+<tr><td><code>/albums</code></td><td><code>DisplayAlbums</code></td><td>User</td><td>All albums</td></tr>
+<tr><td><code>/profile</code></td><td><code>Profile</code></td><td>User</td><td>Listening stats, liked songs, saved podcasts</td></tr>
+<tr><td><code>/admin</code></td><td><code>AdminDashboard</code></td><td>Admin</td><td>Dashboard with counts and quick actions</td></tr>
+<tr><td><code>/admin/albums</code></td><td><code>AdminResourcePage</code></td><td>Admin</td><td>Album CRUD</td></tr>
+<tr><td><code>/admin/songs</code></td><td><code>AdminResourcePage</code></td><td>Admin</td><td>Song CRUD</td></tr>
+<tr><td><code>/admin/podcasts</code></td><td><code>AdminResourcePage</code></td><td>Admin</td><td>Podcast CRUD</td></tr>
+<tr><td><code>/admin/profile</code></td><td><code>AdminProfile</code></td><td>Admin</td><td>Admin details and permissions</td></tr>
+<tr><td><code>/dashboard</code></td><td><code>DashboardRedirect</code></td><td>Auth required</td><td>Redirects to <code>/</code> or <code>/admin</code> by role</td></tr>
+<tr><td><code>*</code></td><td>Navigate</td><td>Public</td><td>Unknown paths go to <code>/welcome</code></td></tr>
+</tbody></table>
+<h3>Route guards</h3>
+<table>
+<thead><tr><th>Guard</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td><code>PublicOnlyRoute</code></td><td>Authenticated users are redirected to their role home</td></tr>
+<tr><td><code>UserRoute</code></td><td>Requires authentication; admins are redirected to <code>/admin</code></td></tr>
+<tr><td><code>AdminRoute</code></td><td>Requires authentication; non-admins are redirected to <code>/</code></td></tr>
+<tr><td><code>DashboardRedirect</code></td><td>Sends USER to <code>/</code>, ADMIN to <code>/admin</code></td></tr>
+</tbody></table>
+<hr/>
+<h2>6. Backend REST endpoints</h2>
+<p>Base backend URL: <code>http://localhost:8080</code>.</p>
+<h3>Authentication and health</h3>
+<table>
+<thead><tr><th>Method</th><th>Endpoint</th><th>Auth</th><th>Request body</th><th>Success</th></tr></thead>
+<tbody>
+<tr><td><code>POST</code></td><td><code>/api/auth/login</code></td><td>Public</td><td><code>{ "userEmail": "...", "userPassword": "..." }</code></td><td><code>200</code> + <code>AuthResponse</code></td></tr>
+<tr><td><code>POST</code></td><td><code>/api/auth/register</code></td><td>Public</td><td><code>{ "userName": "...", "userEmail": "...", "userPassword": "..." }</code></td><td><code>201</code> + text message</td></tr>
+<tr><td><code>POST</code></td><td><code>/api/auth/register-admin</code></td><td>Public</td><td><code>{ "userName": "...", "userEmail": "...", "userPassword": "...", "adminKey": "..." }</code></td><td><code>201</code> + text message</td></tr>
+<tr><td><code>GET</code></td><td><code>/api/health/check</code></td><td>Public</td><td>—</td><td><code>200</code> + <code>"Heath Status : UP"</code></td></tr>
+</tbody></table>
+<p>Login success response:</p>
+<pre><code>{
+  "success": true,
+  "message": "Authentication Done",
+  "verificationToken": "&lt;jwt&gt;",
+  "userEmail": "adminmusify@gmail.com",
+  "role": "ADMIN"
+}</code></pre>
+<p>The backend does <strong>not</strong> return <code>userId</code> or <code>userName</code> in the login response, so the frontend stores <code>userEmail</code> and <code>role</code>.</p>
+<h3>Albums</h3>
+<table>
+<thead><tr><th>Method</th><th>Endpoint</th><th>Auth</th><th>Request</th><th>Success</th></tr></thead>
+<tbody>
+<tr><td><code>GET</code></td><td><code>/api/albums/getAlbums</code></td><td>USER or ADMIN</td><td>—</td><td><code>200</code> + album list</td></tr>
+<tr><td><code>GET</code></td><td><code>/api/albums/getAlbum/{albumId}</code></td><td>USER or ADMIN</td><td>—</td><td><code>200</code> + album</td></tr>
+<tr><td><code>POST</code></td><td><code>/api/albums/create</code></td><td>ADMIN</td><td>multipart: <code>request</code>, <code>imageFile</code></td><td><code>201</code></td></tr>
+<tr><td><code>PUT</code></td><td><code>/api/albums/update/{albumId}</code></td><td>ADMIN</td><td>multipart: <code>request</code>, optional <code>imageFile</code></td><td><code>200</code> + updated album</td></tr>
+<tr><td><code>DELETE</code></td><td><code>/api/albums/removeAlbums/{albumId}</code></td><td>ADMIN</td><td>—</td><td><code>200</code></td></tr>
+</tbody></table>
+<p><code>request</code> part is a JSON string mapped to <code>AlbumRequest</code>:</p>
+<pre><code>{
+  "albumName": "Midnight Drive",
+  "albumDescription": "Late night electronic mixes",
+  "bgColour": "#1db954"
+}</code></pre>
+<h3>Songs</h3>
+<table>
+<thead><tr><th>Method</th><th>Endpoint</th><th>Auth</th><th>Request</th><th>Success</th></tr></thead>
+<tbody>
+<tr><td><code>GET</code></td><td><code>/api/song/getAll</code></td><td>USER or ADMIN</td><td>—</td><td><code>200</code> + song list</td></tr>
+<tr><td><code>GET</code></td><td><code>/api/song/getSong/{songId}</code></td><td>USER or ADMIN</td><td>—</td><td><code>200</code> + song</td></tr>
+<tr><td><code>POST</code></td><td><code>/api/song/create</code></td><td>ADMIN</td><td>multipart: <code>request</code>, <code>imageFile</code>, <code>audioFile</code></td><td><code>201</code></td></tr>
+<tr><td><code>PUT</code></td><td><code>/api/song/update/{songId}</code></td><td>ADMIN</td><td>multipart: <code>request</code>, optional <code>imageFile</code>, optional <code>audioFile</code></td><td><code>200</code> + updated song</td></tr>
+<tr><td><code>DELETE</code></td><td><code>/api/song/remove/{songId}</code></td><td>ADMIN</td><td>—</td><td><code>200</code></td></tr>
+</tbody></table>
+<p><code>request</code> part maps to <code>SongRequest</code>:</p>
+<pre><code>{
+  "songName": "Neon Skyline",
+  "songAlbum": "Midnight Drive",
+  "songDescription": "Musify Sessions",
+  "duration": "3:24"
+}</code></pre>
+<h3>Podcasts</h3>
+<table>
+<thead><tr><th>Method</th><th>Endpoint</th><th>Auth</th><th>Request</th><th>Success</th></tr></thead>
+<tbody>
+<tr><td><code>GET</code></td><td><code>/api/podcasts/getAll</code></td><td>USER or ADMIN</td><td>—</td><td><code>200</code> + podcast list</td></tr>
+<tr><td><code>GET</code></td><td><code>/api/podcasts/getPodcast/{podcastId}</code></td><td>USER or ADMIN</td><td>—</td><td><code>200</code> + podcast</td></tr>
+<tr><td><code>POST</code></td><td><code>/api/podcasts/create</code></td><td>ADMIN</td><td>multipart: <code>request</code>, optional <code>imageFile</code>, optional <code>audioFile</code></td><td><code>201</code></td></tr>
+<tr><td><code>PUT</code></td><td><code>/api/podcasts/update/{podcastId}</code></td><td>ADMIN</td><td>multipart: <code>request</code>, optional files</td><td><code>200</code> + updated podcast</td></tr>
+<tr><td><code>DELETE</code></td><td><code>/api/podcasts/remove/{podcastId}</code></td><td>ADMIN</td><td>—</td><td><code>200</code></td></tr>
+</tbody></table>
+<p><code>request</code> part maps to <code>PodcastRequest</code>:</p>
+<pre><code>{
+  "podcastName": "Soundcheck Weekly",
+  "podcastDescription": "Conversations about music",
+  "creator": "Musify Originals",
+  "category": "Music",
+  "episodes": "24"
+}</code></pre>
+<h3>Security rules summary</h3>
+<p>From <code>SecurityConfiguration</code>:</p>
+<pre><code>Public:
+  /api/auth/login
+  /api/auth/register
+  /api/auth/register-admin
+  /api/health/check
+  OPTIONS requests
+
+GET /api/albums/**   → USER or ADMIN
+GET /api/song/**     → USER or ADMIN
+GET /api/podcasts/** → USER or ADMIN
+
+Everything else        → ADMIN</code></pre>
+<blockquote><p>Important: the song endpoint is singular: <code>/api/song/...</code>, while albums and podcasts are plural.</p></blockquote>
+<hr/>
+<h2>7. How to call the APIs in Postman</h2>
+<h3>Login</h3>
+<ol>
+<li>Method: <code>POST</code></li>
+<li>URL: <code>http://localhost:8080/api/auth/login</code></li>
+<li>Body: <code>raw</code> → <code>JSON</code></li>
+<li>Send:</li>
+</ol>
+<pre><code>{
+  "userEmail": "adminmusify@gmail.com",
+  "userPassword": "Admin@123"
+}</code></pre>
+<ol>
+<li>Copy <code>verificationToken</code> from the response.</li>
+</ol>
+<h3>Protected request</h3>
+<p>Add header:</p>
+<pre><code>Authorization: Bearer &lt;verificationToken&gt;</code></pre>
+<h3>Create song</h3>
+<ol>
+<li>Method: <code>POST</code></li>
+<li>URL: <code>http://localhost:8080/api/song/create</code></li>
+<li>Authorization: Bearer token</li>
+<li>Body: <code>form-data</code></li>
+<li>Add keys:</li>
+</ol>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>request</code></td><td>Text</td><td><code>{"songName":"Neon Skyline","songAlbum":"Midnight Drive","songDescription":"Musify Sessions","duration":"3:24"}</code></td></tr>
+<tr><td><code>imageFile</code></td><td>File</td><td>choose an image</td></tr>
+<tr><td><code>audioFile</code></td><td>File</td><td>choose an audio file</td></tr>
+</tbody></table>
+<h3>Update song</h3>
+<p>Use <code>PUT http://localhost:8080/api/song/update/{songId}</code> with the same parts. Files are optional during update, so an admin can change metadata without re-uploading media.</p>
+<h3>cURL example</h3>
+<pre><code>curl -X POST http://localhost:8080/api/song/create \
+  -H "Authorization: Bearer $TOKEN" \
+  -F 'request={"songName":"Neon Skyline","songAlbum":"Midnight Drive","songDescription":"Musify Sessions","duration":"3:24"}' \
+  -F 'imageFile=@cover.jpg' \
+  -F 'audioFile=@song.mp3'</code></pre>
+<hr/>
+<h2>8. Database entities</h2>
+<table>
+<thead><tr><th>Entity</th><th>Main fields</th></tr></thead>
+<tbody>
+<tr><td><code>User</code></td><td><code>userId</code>, <code>userName</code>, <code>userEmail</code>, <code>userPassword</code>, <code>role = USER or ADMIN</code></td></tr>
+<tr><td><code>Album</code></td><td><code>albumId</code>, <code>albumName</code>, <code>albumDescription</code>, <code>bgColour</code>, <code>imageUrl</code></td></tr>
+<tr><td><code>Song</code></td><td><code>songId</code>, <code>songName</code>, <code>songAlbum</code>, <code>description</code>, <code>image</code>, <code>audio</code>, <code>duration</code></td></tr>
+<tr><td><code>Podcast</code></td><td><code>podcastId</code>, <code>podcastName</code>, <code>podcastDescription</code>, <code>creator</code>, <code>category</code>, <code>episodes</code>, <code>imageUrl</code>, <code>audioUrl</code></td></tr>
+</tbody></table>
+<p>Notes:</p>
+<ul>
+<li><code>episodes</code> is a <code>String</code>, not an integer.</li>
+<li><code>Song</code> stores <code>description</code> in the entity, while the request DTO uses <code>songDescription</code>.</li>
+<li>Cloudinary URLs are stored in <code>imageUrl</code>, <code>image</code>, <code>audio</code>, and <code>audioUrl</code>.</li>
+</ul>
+<hr/>
+<h2>9. Concepts to explain in an interview</h2>
+<table>
+<thead><tr><th>Concept</th><th>Where it appears</th><th>How to explain it</th></tr></thead>
+<tbody>
+<tr><td>SPA</td><td>React app</td><td>One HTML page loads once; React Router switches views without full page reloads</td></tr>
+<tr><td>Component-based UI</td><td>Songs, albums, forms, player</td><td>UI is split into reusable components with clear responsibilities</td></tr>
+<tr><td>Context API</td><td><code>AuthContext</code>, <code>PlayerContext</code>, <code>FavoritesContext</code></td><td>Avoids prop drilling for data needed by many components</td></tr>
+<tr><td>Protected routes</td><td><code>PublicOnlyRoute</code>, <code>UserRoute</code>, <code>AdminRoute</code></td><td>Rendering is gated by auth state and role before showing a page</td></tr>
+<tr><td>Axios interceptor</td><td><code>src/services/api.js</code></td><td>Automatically attaches JWT and handles global <code>401</code> responses</td></tr>
+<tr><td>JWT</td><td>Login response and Bearer header</td><td>Compact signed token proving identity; backend validates it on each request</td></tr>
+<tr><td>BCrypt</td><td>Password encoder bean</td><td>One-way salted hashing; raw passwords are never stored</td></tr>
+<tr><td>RBAC</td><td>USER vs ADMIN</td><td>Frontend controls navigation; backend enforces the real security boundary</td></tr>
+<tr><td>REST API</td><td>Controllers</td><td>Resources exposed with HTTP verbs and URLs</td></tr>
+<tr><td>DTO</td><td><code>AlbumRequest</code>, <code>SongRequest</code>, etc.</td><td>Controls the request/response contract and avoids exposing entities directly</td></tr>
+<tr><td>Layered architecture</td><td>Controller → Service → Repository</td><td>Separates HTTP concerns, business logic, and data access</td></tr>
+<tr><td>JPA/Hibernate</td><td>Repositories and entities</td><td>Maps Java objects to MySQL tables; <code>ddl-auto: update</code> syncs schema</td></tr>
+<tr><td>Multipart uploads</td><td>Create/update media</td><td>JSON metadata is sent as a <code>request</code> text part and files as binary parts</td></tr>
+<tr><td>Cloudinary</td><td>File storage service</td><td>External media CDN; database stores returned URLs</td></tr>
+<tr><td><code>localStorage</code></td><td>Auth, favourites, volume, play counts</td><td>Keeps UX state across refreshes; not a secure database</td></tr>
+<tr><td>HTML5 Audio API</td><td>Player context</td><td>Loads audio URL, plays/pauses, seeks, tracks duration</td></tr>
+<tr><td>Queue/shuffle/repeat</td><td>Player context</td><td>Playback state managed in React and applied to the audio element</td></tr>
+<tr><td>Like/dislike</td><td><code>FavoritesContext</code></td><td>Toggling one removes the other; data is user-keyed in <code>localStorage</code></td></tr>
+<tr><td>CORS</td><td>Spring Security config</td><td>Allows the React dev server on another origin to call the API</td></tr>
+<tr><td>Environment variables</td><td><code>.env</code> and <code>application.yaml</code></td><td>Keeps base URLs and secrets out of source code</td></tr>
+<tr><td>Invite key</td><td>Admin signup</td><td>Prevents arbitrary public creation of ADMIN accounts</td></tr>
+<tr><td>Loading/empty/error states</td><td>Data pages</td><td>Better UX while API calls run or fail</td></tr>
+</tbody></table>
+<hr/>
+<h2>10. Main flows to narrate</h2>
+<h3>Flow 1 — Welcome to role-based login</h3>
+<pre><code>/welcome → /role-select
+   ├─ Listener → /login or /register
+   └─ Administrator → /admin/login or /admin/signup
+
+POST /api/auth/login
+   → AuthResponse { verificationToken, userEmail, role }
+   → localStorage: userToken + userData
+   → role USER → /
+   → role ADMIN → /admin</code></pre>
+<h3>Flow 2 — Admin CRUD</h3>
+<pre><code>/admin/songs (or albums / podcasts)
+   → AdminResourcePage reads config from adminResources.js
+   → AdminResourceForm builds FormData
+   → POST /create or PUT /update/{id}
+   → Spring Controller parses "request" + files
+   → Service uploads files to Cloudinary and saves metadata
+   → Repository writes to MySQL
+   → UI reloads list and shows toast
+
+DELETE /remove/{id}
+   → Service deletes record
+   → 200 OK
+   → UI removes row and shows toast</code></pre>
+<h3>Flow 3 — Listener likes a song</h3>
+<pre><code>SongReactionButtons
+   → useFavorites().toggleSong(song)
+   → liked songs updated
+   → same song removed from disliked list
+   → saved as musify_favorites_&lt;email&gt;
+   → Profile page displays it under Liked Songs</code></pre>
+<h3>Flow 4 — Playback</h3>
+<pre><code>Song list / song detail
+   → usePlayer().playSong(song, queue)
+   → PlayerContext sets currentSong and queue
+   → HTMLAudioElement loads audio URL
+   → play, pause, next, previous, seek, volume, shuffle, repeat
+   → playCounts and volume saved in localStorage</code></pre>
+<hr/>
+<h2>11. Demo script for the interview</h2>
+<ol>
+<li>Start backend on port <code>8080</code> and frontend with <code>npm run dev</code>.</li>
+<li>Open <code>/welcome</code>; explain that this is the first page.</li>
+<li>Click <strong>Get started</strong> → <code>/role-select</code>.</li>
+<li>Choose <strong>Administrator</strong> → <code>/admin/login</code>.</li>
+<li>Use the seeded credential helper, or type:</li>
+</ol>
+<p>``<code>text Email: adminmusify@gmail.com Password: Admin@123 </code>``</p>
+<ol>
+<li>Show <code>/admin</code> dashboard: counts, quick actions, recent songs.</li>
+<li>Open <code>/admin/albums</code>; create an album with a cover image.</li>
+<li>Open <code>/admin/songs</code>; create a song with cover + audio, then edit it, then delete a test item.</li>
+<li>Open <code>/admin/podcasts</code>; create/update/delete a podcast.</li>
+<li>Show <code>/admin/profile</code> and permissions.</li>
+<li>Sign out, go back to <code>/role-select</code>, choose <strong>Listener</strong>.</li>
+<li>Register or log in as a user.</li>
+<li>Play a song, like one song, dislike another, then open <code>/profile</code> to show saved favourites and listening data.</li>
+</ol>
+<h3>Local demo credentials and key</h3>
+<pre><code>Seeded admin email:    adminmusify@gmail.com
+Seeded admin password: Admin@123
+Seeded admin username: Admin Musify
+Admin signup key:      musify-admin-2026</code></pre>
+<blockquote><p>Say explicitly: “These are local development demo values. In production they should be rotated and kept server-side only.”</p></blockquote>
+<hr/>
+<h2>12. Likely interviewer questions and model answers</h2>
+<h3>A. Project overview</h3>
+<p><strong>Q1. Tell me about your project.</strong></p>
+<blockquote><p>“Musify is a full-stack music streaming application with two role-based portals. Listeners can browse and play music, save favourites, and view their profile. Administrators get a separate dashboard to manage songs, albums, and podcasts. The frontend is React with Tailwind and React Router; the backend is Spring Boot with Spring Security, JWT, JPA, MySQL, and Cloudinary.”</p></blockquote>
+<p><strong>Q2. What was your role in the project?</strong></p>
+<blockquote><p>“I worked on both sides. On the frontend I built the role-based routes, listener pages, player/favourites state, and reusable admin CRUD pages. On the backend I added secure admin signup, album and song update endpoints, and the complete podcast CRUD API, then aligned the frontend API service with those contracts.”</p></blockquote>
+<p><strong>Q3. Why did you create two login pages?</strong></p>
+<blockquote><p>“Both roles authenticate through the same backend endpoint, but the product experience is different. A listener goes to the music home page and an admin goes to the management dashboard. Separate pages make the entry point clear, while role checks prevent the wrong portal from being used.”</p></blockquote>
+<p><strong>Q4. What does the role selection page do?</strong></p>
+<blockquote><p>“It is a routing decision page. Choosing Listener sends the user to <code>/login</code> or <code>/register</code>; choosing Administrator sends them to <code>/admin/login</code> or <code>/admin/signup</code>.”</p></blockquote>
+<p><strong>Q5. What can an admin do that a user cannot?</strong></p>
+<blockquote><p>“A user can read and play content. An admin can also create, update, and delete songs, albums, and podcasts. The backend enforces this: write requests require the ADMIN role.”</p></blockquote>
+<hr/>
+<h3>B. React and frontend</h3>
+<p><strong>Q6. Why did you use React?</strong></p>
+<blockquote><p>“React’s component model fits a UI with many reusable pieces such as song rows, album cards, forms, and player controls. Hooks and Context make shared state straightforward, and React Router handles navigation without full page reloads.”</p></blockquote>
+<p><strong>Q7. Why Vite?</strong></p>
+<blockquote><p>“Vite gives a very fast development server and a simple production build. It also integrates cleanly with Tailwind CSS 4 through the Vite plugin.”</p></blockquote>
+<p><strong>Q8. Why Context API instead of Redux?</strong></p>
+<blockquote><p>“The shared state was limited to authentication, player, and favourites. Context API is built into React and was enough for this scale, so adding Redux would have introduced extra boilerplate without a clear benefit.”</p></blockquote>
+<p><strong>Q9. What are the three contexts?</strong></p>
+<blockquote><p>“<code>AuthContext</code> stores the user, token, login/register functions, and role helpers. <code>PlayerContext</code> manages the queue, current song, playback controls, volume, and play counts. <code>FavoritesContext</code> manages liked songs, disliked songs, and saved podcasts.”</p></blockquote>
+<p><strong>Q10. How do protected routes work?</strong></p>
+<blockquote><p>“They are wrapper components. <code>UserRoute</code> checks authentication and redirects admins away; <code>AdminRoute</code> checks authentication and the ADMIN role; <code>PublicOnlyRoute</code> redirects already authenticated users to their role home.”</p></blockquote>
+<p><strong>Q11. Is frontend route protection enough for security?</strong></p>
+<blockquote><p>“No. It only controls the visible UI. The real security boundary is the backend Spring Security filter chain, which rejects unauthorized requests even if someone calls the API directly.”</p></blockquote>
+<p><strong>Q12. How does your Axios interceptor help?</strong></p>
+<blockquote><p>“The request interceptor reads <code>userToken</code> from localStorage and adds the Bearer header automatically. The response interceptor detects <code>401</code>, clears stored auth data, and redirects to the appropriate login page.”</p></blockquote>
+<p><strong>Q13. What is stored in localStorage?</strong></p>
+<blockquote><p>“<code>userToken</code>, <code>userData</code>, favourites keyed by email, volume, and play counts. It is used for persistence and UX, not as a secure database.”</p></blockquote>
+<p><strong>Q14. Is localStorage safe for tokens?</strong></p>
+<blockquote><p>“It is convenient for a demo but not ideal for production because JavaScript can read it, so XSS could steal it. A stronger production design would use secure HTTP-only cookies or a refresh-token flow.”</p></blockquote>
+<p><strong>Q15. How do like and dislike work together?</strong></p>
+<blockquote><p>“They are mutually exclusive. Liking a song removes it from disliked songs, and disliking removes it from liked songs. Clicking the active button again toggles it off.”</p></blockquote>
+<p><strong>Q16. Where do liked songs appear?</strong></p>
+<blockquote><p>“In the user profile page. The profile reads the same <code>FavoritesContext</code> data that the reaction buttons write.”</p></blockquote>
+<p><strong>Q17. How does the music player work?</strong></p>
+<blockquote><p>“<code>PlayerContext</code> holds the active song and queue and controls an HTML audio element. It supports play/pause, next/previous, seek, volume, shuffle, and repeat, and persists volume and play counts.”</p></blockquote>
+<p><strong>Q18. Is this real-time streaming?</strong></p>
+<blockquote><p>“Not in the WebRTC sense. It is progressive HTTP audio playback from Cloudinary URLs through the browser’s audio element.”</p></blockquote>
+<p><strong>Q19. How did you avoid duplicating admin CRUD code?</strong></p>
+<blockquote><p>“I created one <code>AdminResourcePage</code> driven by a configuration file, <code>adminResources.js</code>. The config defines fields, files, API methods, list keys, and form conversion, so songs, albums, and podcasts reuse the same form/list logic.”</p></blockquote>
+<p><strong>Q20. How does create differ from update in the admin form?</strong></p>
+<blockquote><p>“Create requires the mandatory files and uses <code>POST</code>. Update pre-fills the form from the selected item, makes files optional, and uses <code>PUT</code> with the resource ID in the URL.”</p></blockquote>
+<p><strong>Q21. How do you handle API loading and errors?</strong></p>
+<blockquote><p>“Pages show loading states while requests run, empty states when lists are empty, and toast or inline error messages when requests fail. The profile page uses <code>Promise.allSettled</code> so one failed request does not block the rest.”</p></blockquote>
+<hr/>
+<h3>C. Spring Boot backend</h3>
+<p><strong>Q22. Explain the backend architecture.</strong></p>
+<blockquote><p>“Requests hit a Spring MVC controller. The controller validates mapping and parses DTOs or multipart parts, then delegates to a service. The service contains business logic, calls Cloudinary for files when needed, and uses a JPA repository to save or read MySQL records.”</p></blockquote>
+<p><strong>Q23. What is a DTO and why use one?</strong></p>
+<blockquote><p>“A Data Transfer Object defines exactly what the API accepts or returns. It keeps the persistence entity internal, reduces over-posting, and makes the frontend/backend contract explicit.”</p></blockquote>
+<p><strong>Q24. How does JWT authentication work here?</strong></p>
+<blockquote><p>“After credentials pass Spring Security’s authentication manager, <code>JwtUtil</code> creates a signed token. The frontend sends that token in the Authorization header. <code>JwtAuthenticationFilter</code> validates it before each protected request, and Spring Security checks the required role.”</p></blockquote>
+<p><strong>Q25. What is in the login response?</strong></p>
+<blockquote><p>“<code>success</code>, <code>message</code>, <code>verificationToken</code>, <code>userEmail</code>, and <code>role</code>. The field name is <code>verificationToken</code>, but it is the JWT used as a Bearer token.”</p></blockquote>
+<p><strong>Q26. Why do you use BCrypt?</strong></p>
+<blockquote><p>“BCrypt stores a salted hash instead of a plaintext password. Even if the database leaks, passwords are not directly readable, and hash verification is handled by Spring Security’s password encoder.”</p></blockquote>
+<p><strong>Q27. How is authorization configured?</strong></p>
+<blockquote><p>“Public endpoints are login, register, admin register, and health. GET requests for albums, songs, and podcasts allow USER or ADMIN. Every other request requires ADMIN. The session policy is STATELESS.”</p></blockquote>
+<p><strong>Q28. What does <code>STATELESS</code> mean?</strong></p>
+<blockquote><p>“The server does not keep a login session. Each request carries the JWT, so the API can scale horizontally and does not depend on server-side session memory.”</p></blockquote>
+<p><strong>Q29. What is JPA/Hibernate doing?</strong></p>
+<blockquote><p>“JPA repositories provide CRUD operations without writing SQL manually. Hibernate maps entity classes to tables and <code>ddl-auto: update</code> updates the schema as entities change during development.”</p></blockquote>
+<p><strong>Q30. How do file uploads reach the database?</strong></p>
+<blockquote><p>“The browser sends <code>multipart/form-data</code>. The controller receives a <code>request</code> text part plus file parts, maps the text into a DTO, and the service uploads files to Cloudinary. The returned URLs are saved in the MySQL entity.”</p></blockquote>
+<p><strong>Q31. Why Cloudinary?</strong></p>
+<blockquote><p>“It avoids storing large binaries in the application database, provides optimized delivery URLs, and simplifies image/audio serving from the React app.”</p></blockquote>
+<p><strong>Q32. Why did you make update endpoints instead of delete-and-create?</strong></p>
+<blockquote><p>“Update preserves the existing ID and relationships, allows optional file replacement, and is the correct REST semantic for editing an existing resource.”</p></blockquote>
+<p><strong>Q33. Why did delete responses change from 410 to 200?</strong></p>
+<blockquote><p>“Axios treats <code>2xx</code> as success. A successful delete should be represented as <code>200 OK</code>; <code>410 GONE</code> was being handled as an error even though the operation succeeded.”</p></blockquote>
+<p><strong>Q34. What is the admin signup key?</strong></p>
+<blockquote><p>“It is an invitation secret checked by <code>/api/auth/register-admin</code>. It prevents arbitrary users from creating ADMIN accounts. The backend reads it from <code>ADMIN_SIGNUP_KEY</code> with a local default.”</p></blockquote>
+<p><strong>Q35. How is CORS handled?</strong></p>
+<blockquote><p>“A <code>CorsFilter</code> allows common methods and the <code>Authorization</code>/<code>Content-Type</code> headers from the React origin. <code>OPTIONS</code> requests are explicitly permitted.”</p></blockquote>
+<p><strong>Q36. What does the health endpoint do?</strong></p>
+<blockquote><p>“<code>GET /api/health/check</code> is a public simple check that returns <code>Heath Status : UP</code>, useful for confirming that the backend is running.”</p></blockquote>
+<p><strong>Q37. How do environment variables fit in?</strong></p>
+<blockquote><p>“Secrets such as the JWT secret, SQL password, Cloudinary credentials, and admin key stay in the backend environment. The frontend only needs the API base URL and, for local demo convenience, the signup key.”</p></blockquote>
+<hr/>
+<h3>D. API and data</h3>
+<p><strong>Q38. List the main backend endpoints.</strong></p>
+<blockquote><p>“Auth: <code>/api/auth/login</code>, <code>/register</code>, <code>/register-admin</code>, plus <code>/api/health/check</code>. Albums: <code>/api/albums/getAlbums</code>, <code>getAlbum/{id}</code>, <code>create</code>, <code>update/{id}</code>, <code>removeAlbums/{id}</code>. Songs: <code>/api/song/getAll</code>, <code>getSong/{id}</code>, <code>create</code>, <code>update/{id}</code>, <code>remove/{id}</code>. Podcasts: <code>/api/podcasts/getAll</code>, <code>getPodcast/{id}</code>, <code>create</code>, <code>update/{id}</code>, <code>remove/{id}</code>.”</p></blockquote>
+<p><strong>Q39. Why POST for login instead of GET?</strong></p>
+<blockquote><p>“Credentials are sent in the request body, not in the URL. GET URLs can be logged, cached, and shared, so they are inappropriate for authentication.”</p></blockquote>
+<p><strong>Q40. When do you use PUT instead of POST?</strong></p>
+<blockquote><p>“POST creates a new resource; PUT updates an existing resource identified by an ID. For example, creating a song uses <code>/api/song/create</code>, while editing uses <code>/api/song/update/{songId}</code>.”</p></blockquote>
+<p><strong>Q41. What happens after the JWT expires?</strong></p>
+<blockquote><p>“The backend returns <code>401</code>. The Axios response interceptor clears <code>userToken</code>/<code>userData</code> and sends the user back to the correct login page. A production improvement would be a refresh token.”</p></blockquote>
+<p><strong>Q42. Why does frontend use <code>userToken</code> instead of <code>token</code>?</strong></p>
+<blockquote><p>“That is the key chosen in the existing app’s localStorage contract. Both the Axios interceptor and <code>AuthContext</code> consistently read and write that key.”</p></blockquote>
+<p><strong>Q43. How do you keep frontend and backend contracts aligned?</strong></p>
+<blockquote><p>“The endpoint paths live in <code>AppConstant.java</code> on the backend and are mirrored in <code>src/services/api.js</code> on the frontend. DTO field names such as <code>songName</code>, <code>songAlbum</code>, and <code>songDescription</code> must match the JSON in the <code>request</code> part.”</p></blockquote>
+<hr/>
+<h3>E. Verification, challenges, improvements</h3>
+<p><strong>Q44. How did you verify the project?</strong></p>
+<blockquote><p>“I ran <code>npm run build</code> and <code>npm run lint</code> for the frontend, compiled the backend with <code>./mvnw -DskipTests compile</code>, and did a browser smoke check of the welcome, role select, admin login, and admin signup pages.”</p></blockquote>
+<p><strong>Q45. What was the most challenging part?</strong></p>
+<blockquote><p>“Aligning the two portals and the multipart API. Admin forms had to support text metadata plus optional or required files, and delete responses had to use a status code the frontend treated as success.”</p></blockquote>
+<p><strong>Q46. What would you improve next?</strong></p>
+<blockquote><p>“I would move likes/dislikes into the backend so they are synced across devices, add refresh tokens, add server-side DTO validation, paginate large lists, write automated tests, and remove the demo signup key from the frontend for production.”</p></blockquote>
+<p><strong>Q47. How would you deploy this?</strong></p>
+<blockquote><p>“Serve the Vite build as static files behind Nginx or a CDN, run the Spring Boot jar as a container or service, use a managed MySQL database, store secrets in a secrets manager, and put HTTPS in front of both.”</p></blockquote>
+<p><strong>Q48. How do you explain the liked-songs feature honestly?</strong></p>
+<blockquote><p>“It is currently stored per user email in browser localStorage and shown in the profile. It works well for the local demo, but a production version would move it into MySQL with a user–song relation.”</p></blockquote>
+<hr/>
+<h2>13. Final revision checklist before the interview</h2>
+<ul>
+<li>[ ] Start backend and confirm <code>GET http://localhost:8080/api/health/check</code>.</li>
+<li>[ ] Start frontend and open <code>/welcome</code>.</li>
+<li>[ ] Practise the 60-second introduction out loud.</li>
+<li>[ ] Be able to draw the architecture on a whiteboard.</li>
+<li>[ ] Memorise the five endpoint groups: auth, health, albums, songs, podcasts.</li>
+<li>[ ] Remember: song path is singular <code>/api/song</code>.</li>
+<li>[ ] Remember: login token field is <code>verificationToken</code>.</li>
+<li>[ ] Remember: uploads use a JSON text part named <code>request</code>.</li>
+<li>[ ] Remember: backend is the real security boundary, not React route guards.</li>
+<li>[ ] Mention one honest limitation and one production improvement.</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#020805"/>
+      <stop offset="0.55" stop-color="#07160e"/>
+      <stop offset="1" stop-color="#0b2417"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="80%" cy="18%" r="55%">
+      <stop offset="0" stop-color="#20e879" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#20e879" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12251a"/>
+      <stop offset="1" stop-color="#0b120e"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+
+  <!-- decorative waveform -->
+  <g opacity="0.22" stroke="#20e879" stroke-width="3" stroke-linecap="round">
+    <line x1="760" y1="330" x2="760" y2="370"/><line x1="786" y1="305" x2="786" y2="395"/>
+    <line x1="812" y1="275" x2="812" y2="425"/><line x1="838" y1="310" x2="838" y2="390"/>
+    <line x1="864" y1="245" x2="864" y2="455"/><line x1="890" y1="292" x2="890" y2="408"/>
+    <line x1="916" y1="265" x2="916" y2="435"/><line x1="942" y1="315" x2="942" y2="385"/>
+    <line x1="968" y1="285" x2="968" y2="415"/><line x1="994" y1="325" x2="994" y2="375"/>
+    <line x1="1020" y1="300" x2="1020" y2="400"/><line x1="1046" y1="330" x2="1046" y2="370"/>
+    <line x1="1072" y1="310" x2="1072" y2="390"/><line x1="1098" y1="340" x2="1098" y2="360"/>
+  </g>
+
+  <!-- title -->
+  <text x="72" y="132" fill="#ffffff" font-family="Arial, sans-serif" font-size="72" font-weight="900" letter-spacing="-2">Musify</text>
+  <text x="75" y="175" fill="#20e879" font-family="Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="3">YOUR SOUND. YOUR SPACE.</text>
+  <text x="75" y="244" fill="#d7dedb" font-family="Arial, sans-serif" font-size="27">A role-based music streaming platform</text>
+  <text x="75" y="284" fill="#94a39d" font-family="Arial, sans-serif" font-size="18">React SPA · JWT authentication · Spring Boot REST API · MySQL · Cloudinary</text>
+
+  <!-- feature pills -->
+  <g font-family="Arial, sans-serif" font-size="15" font-weight="700">
+    <rect x="75" y="330" width="172" height="42" rx="21" fill="#10221a" stroke="#28523b"/><text x="161" y="357" fill="#d7dedb" text-anchor="middle">Listener portal</text>
+    <rect x="263" y="330" width="184" height="42" rx="21" fill="#10221a" stroke="#28523b"/><text x="355" y="357" fill="#d7dedb" text-anchor="middle">Admin studio</text>
+    <rect x="463" y="330" width="160" height="42" rx="21" fill="#10221a" stroke="#28523b"/><text x="543" y="357" fill="#d7dedb" text-anchor="middle">Full CRUD</text>
+    <rect x="639" y="330" width="180" height="42" rx="21" fill="#10221a" stroke="#28523b"/><text x="729" y="357" fill="#d7dedb" text-anchor="middle">Media player</text>
+  </g>
+
+  <!-- mini dashboard cards -->
+  <rect x="75" y="420" width="260" height="150" rx="18" fill="url(#card)" stroke="#1f3a2c"/>
+  <text x="101" y="456" fill="#7ee2a8" font-family="Arial" font-size="15" font-weight="700">LIBRARY</text>
+  <circle cx="125" cy="512" r="30" fill="#163324"/><circle cx="205" cy="512" r="30" fill="#163324"/><circle cx="285" cy="512" r="30" fill="#163324"/>
+  <circle cx="125" cy="512" r="8" fill="#20e879"/><circle cx="205" cy="512" r="8" fill="#20e879"/><circle cx="285" cy="512" r="8" fill="#20e879"/>
+
+  <rect x="355" y="420" width="260" height="150" rx="18" fill="url(#card)" stroke="#1f3a2c"/>
+  <text x="381" y="456" fill="#7ee2a8" font-family="Arial" font-size="15" font-weight="700">ADMIN CONTROLS</text>
+  <rect x="381" y="480" width="80" height="54" rx="10" fill="#1b3325"/><rect x="477" y="480" width="56" height="54" rx="10" fill="#1b3325"/><rect x="549" y="480" width="44" height="54" rx="10" fill="#1b3325"/>
+
+  <rect x="635" y="420" width="260" height="150" rx="18" fill="url(#card)" stroke="#1f3a2c"/>
+  <text x="661" y="456" fill="#7ee2a8" font-family="Arial" font-size="15" font-weight="700">NOW PLAYING</text>
+  <rect x="661" y="480" width="210" height="8" rx="4" fill="#203b2d"/><rect x="661" y="480" width="132" height="8" rx="4" fill="#20e879"/>
+  <circle cx="700" cy="530" r="17" fill="#20e879"/><path d="M694 521 L694 539 L710 530 Z" fill="#052e14"/>
+
+  <text x="75" y="630" fill="#64756d" font-family="Arial, sans-serif" font-size="14">Interview presentation cover · generated as an editable SVG diagram</text>
+</svg>

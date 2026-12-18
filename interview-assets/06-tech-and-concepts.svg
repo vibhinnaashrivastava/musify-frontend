@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#04100a"/><stop offset="1" stop-color="#0a1b13"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg)"/>
+  <text x="42" y="58" fill="#ffffff" font-family="Arial" font-size="32" font-weight="700">Technology &amp; Concepts Cheat Sheet</text>
+  <text x="42" y="88" fill="#7ee2a8" font-family="Arial" font-size="16">What to mention when the interviewer asks “what did you use and why?”</text>
+
+  <rect x="42" y="130" width="540" height="490" rx="18" fill="#101a15" stroke="#1f3a2c"/>
+  <text x="66" y="170" fill="#20e879" font-family="Arial" font-size="20" font-weight="700">TECHNOLOGY STACK</text>
+  <text x="66" y="212" fill="#ffffff" font-family="Arial" font-size="17" font-weight="700">Frontend</text>
+  <text x="66" y="240" fill="#a7b3ae" font-family="Arial" font-size="14">React 19 · Vite 8 · Tailwind CSS 4</text>
+  <text x="66" y="266" fill="#a7b3ae" font-family="Arial" font-size="14">React Router 7 · Axios · Lucide icons</text>
+  <text x="66" y="292" fill="#a7b3ae" font-family="Arial" font-size="14">react-hot-toast · HTML5 Audio API</text>
+  <text x="66" y="318" fill="#a7b3ae" font-family="Arial" font-size="14">oxlint · npm scripts</text>
+
+  <text x="66" y="360" fill="#ffffff" font-family="Arial" font-size="17" font-weight="700">Backend</text>
+  <text x="66" y="388" fill="#a7b3ae" font-family="Arial" font-size="14">Spring Boot 4.1.2 · Java 25 · Maven</text>
+  <text x="66" y="414" fill="#a7b3ae" font-family="Arial" font-size="14">Spring MVC · Spring Security · Spring Data JPA</text>
+  <text x="66" y="440" fill="#a7b3ae" font-family="Arial" font-size="14">JJWT 0.13 · BCrypt · Lombok</text>
+  <text x="66" y="466" fill="#a7b3ae" font-family="Arial" font-size="14">MySQL 8 · Hibernate · Cloudinary 1.39</text>
+
+  <text x="66" y="508" fill="#ffffff" font-family="Arial" font-size="17" font-weight="700">Environment</text>
+  <text x="66" y="536" fill="#a7b3ae" font-family="Arial" font-size="14">VITE_API_BASE_URL · JWT_SECRET · SQL_PASSWORD</text>
+  <text x="66" y="562" fill="#a7b3ae" font-family="Arial" font-size="14">CLOUDINARY_* · ADMIN_SIGNUP_KEY</text>
+  <text x="66" y="596" fill="#7ee2a8" font-family="Arial" font-size="13">Frontend build and backend compile both pass</text>
+
+  <rect x="618" y="130" width="540" height="490" rx="18" fill="#101a15" stroke="#1f3a2c"/>
+  <text x="642" y="170" fill="#20e879" font-family="Arial" font-size="20" font-weight="700">CONCEPTS TO EXPLAIN</text>
+  <text x="642" y="212" fill="#ffffff" font-family="Arial" font-size="15">• SPA and component-based UI</text>
+  <text x="642" y="244" fill="#ffffff" font-family="Arial" font-size="15">• Context API for shared state</text>
+  <text x="642" y="276" fill="#ffffff" font-family="Arial" font-size="15">• Protected and role-based routes</text>
+  <text x="642" y="308" fill="#ffffff" font-family="Arial" font-size="15">• JWT stateless authentication</text>
+  <text x="642" y="340" fill="#ffffff" font-family="Arial" font-size="15">• BCrypt password hashing</text>
+  <text x="642" y="372" fill="#ffffff" font-family="Arial" font-size="15">• RESTful API + DTO pattern</text>
+  <text x="642" y="404" fill="#ffffff" font-family="Arial" font-size="15">• Service and repository layers</text>
+  <text x="642" y="436" fill="#ffffff" font-family="Arial" font-size="15">• Multipart file upload to Cloudinary</text>
+  <text x="642" y="468" fill="#ffffff" font-family="Arial" font-size="15">• Axios interceptors and 401 handling</text>
+  <text x="642" y="500" fill="#ffffff" font-family="Arial" font-size="15">• localStorage persistence for UX state</text>
+  <text x="642" y="532" fill="#ffffff" font-family="Arial" font-size="15">• Queue, shuffle, repeat, seek, volume</text>
+  <text x="642" y="564" fill="#ffffff" font-family="Arial" font-size="15">• Skeleton, empty and error states</text>
+  <text x="642" y="596" fill="#7ee2a8" font-family="Arial" font-size="13">Note: playback is progressive HTTP audio, not WebRTC live streaming</text>
+
+  <text x="42" y="680" fill="#64756d" font-family="Arial" font-size="13">Musify interview asset · technology and concepts</text>
+</svg>

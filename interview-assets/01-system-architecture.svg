@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#20e879"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#04100a"/>
+      <stop offset="1" stop-color="#0a1b13"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="760" fill="url(#bg)"/>
+  <text x="44" y="62" fill="#ffffff" font-family="Arial, sans-serif" font-size="34" font-weight="700">Musify — System Architecture</text>
+  <text x="44" y="94" fill="#7ee2a8" font-family="Arial, sans-serif" font-size="17">React SPA  →  JWT REST API  →  Spring Boot  →  MySQL + Cloudinary</text>
+
+  <!-- CLIENT -->
+  <rect x="44" y="140" width="270" height="520" rx="18" fill="#101a15" stroke="#1f3a2c"/>
+  <text x="68" y="180" fill="#20e879" font-family="Arial, sans-serif" font-size="20" font-weight="700">CLIENT</text>
+  <rect x="68" y="205" width="222" height="82" rx="12" fill="#16251d" stroke="#2b4a39"/>
+  <text x="88" y="236" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700">Browser / UI</text>
+  <text x="88" y="262" fill="#a7b3ae" font-family="Arial, sans-serif" font-size="14">React 19 + Tailwind CSS 4</text>
+  <rect x="68" y="312" width="222" height="92" rx="12" fill="#16251d" stroke="#2b4a39"/>
+  <text x="88" y="343" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700">State + Routing</text>
+  <text x="88" y="369" fill="#a7b3ae" font-family="Arial, sans-serif" font-size="14">Context API, React Router 7</text>
+  <text x="88" y="390" fill="#a7b3ae" font-family="Arial, sans-serif" font-size="14">Auth / Player / Favorites</text>
+  <rect x="68" y="430" width="222" height="92" rx="12" fill="#16251d" stroke="#2b4a39"/>
+  <text x="88" y="461" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700">API Client</text>
+  <text x="88" y="487" fill="#a7b3ae" font-family="Arial, sans-serif" font-size="14">Axios + JWT interceptor</text>
+  <text x="88" y="508" fill="#a7b3ae" font-family="Arial, sans-serif" font-size="14">localStorage session</text>
+  <rect x="68" y="548" width="222" height="82" rx="12" fill="#16251d" stroke="#2b4a39"/>
+  <text x="88" y="579" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700">Media Player</text>
+  <text x="88" y="605" fill="#a7b3ae" font-family="Arial, sans-serif" font-size="14">HTML5 Audio + queue</text>
+
+  <!-- SERVER -->
+  <rect x="386" y="140" width="420" height="520" rx="18" fill="#101a15" stroke="#1f3a2c"/>
+  <text x="410" y="180" fill="#20e879" font-family="Arial, sans-serif" font-size="20" font-weight="700">SPRING BOOT 4.1.2 API</text>
+  <rect x="410" y="205" width="372" height="72" rx="12" fill="#16251d" stroke="#2b4a39"/>
+  <text x="430" y="236" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700">Security Filter Chain</text>
+  <text x="430" y="260" fill="#a7b3ae" font-family="Arial, sans-serif" font-size="14">JWT validation + role checks + CORS</text>
+  <rect x="410" y="300" width="372" height="82" rx="12" fill="#16251d" stroke="#2b4a39"/>
+  <text x="430" y="331" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700">Controllers</text>
+  <text x="430" y="357" fill="#a7b3ae" font-family="Arial, sans-serif" font-size="14">Auth, Album, Song, Podcast, Health</text>
+  <rect x="410" y="405" width="372" height="82" rx="12" fill="#16251d" stroke="#2b4a39"/>
+  <text x="430" y="436" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700">Services + DTOs</text>
+  <text x="430" y="462" fill="#a7b3ae" font-family="Arial, sans-serif" font-size="14">Business logic, multipart upload mapping</text>
+  <rect x="410" y="510" width="372" height="82" rx="12" fill="#16251d" stroke="#2b4a39"/>
+  <text x="430" y="541" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700">Repositories (JPA)</text>
+  <text x="430" y="567" fill="#a7b3ae" font-family="Arial, sans-serif" font-size="14">User, Album, Song, Podcast</text>
+  <text x="430" y="628" fill="#7ee2a8" font-family="Arial, sans-serif" font-size="14">Java 25 · Maven · BCrypt · JJWT 0.13</text>
+
+  <!-- STORAGE -->
+  <rect x="878" y="140" width="278" height="250" rx="18" fill="#101a15" stroke="#1f3a2c"/>
+  <text x="902" y="180" fill="#20e879" font-family="Arial, sans-serif" font-size="20" font-weight="700">DATA</text>
+  <rect x="902" y="205" width="230" height="72" rx="12" fill="#16251d" stroke="#2b4a39"/>
+  <text x="922" y="236" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700">MySQL 8</text>
+  <text x="922" y="260" fill="#a7b3ae" font-family="Arial, sans-serif" font-size="14">Hibernate ddl-auto: update</text>
+  <rect x="902" y="300" width="230" height="68" rx="12" fill="#16251d" stroke="#2b4a39"/>
+  <text x="922" y="331" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700">Cloudinary</text>
+  <text x="922" y="355" fill="#a7b3ae" font-family="Arial, sans-serif" font-size="14">Images + audio URLs</text>
+
+  <rect x="878" y="420" width="278" height="240" rx="18" fill="#101a15" stroke="#1f3a2c"/>
+  <text x="902" y="460" fill="#20e879" font-family="Arial, sans-serif" font-size="20" font-weight="700">ACCESS RULES</text>
+  <text x="902" y="496" fill="#d1d5db" font-family="Arial, sans-serif" font-size="14">Public: login, register, admin signup, health</text>
+  <text x="902" y="526" fill="#d1d5db" font-family="Arial, sans-serif" font-size="14">GET music: USER or ADMIN</text>
+  <text x="902" y="556" fill="#d1d5db" font-family="Arial, sans-serif" font-size="14">Create / Update / Delete: ADMIN only</text>
+  <text x="902" y="596" fill="#7ee2a8" font-family="Arial, sans-serif" font-size="14">Bearer token in Authorization header</text>
+  <text x="902" y="624" fill="#7ee2a8" font-family="Arial, sans-serif" font-size="14">JWT expiry: 24 hours</text>
+
+  <!-- ARROWS -->
+  <line x1="316" y1="400" x2="382" y2="400" stroke="#20e879" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="318" y="386" fill="#7ee2a8" font-family="Arial, sans-serif" font-size="13">HTTPS + JSON / FormData</text>
+  <line x1="808" y1="400" x2="874" y2="215" stroke="#20e879" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="808" y1="450" x2="874" y2="470" stroke="#20e879" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <text x="44" y="715" fill="#64756d" font-family="Arial, sans-serif" font-size="13">Musify interview asset · architecture overview</text>
+</svg>
